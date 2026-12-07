@@ -17,6 +17,8 @@ MODES = {
         "Travel review text",
         "Paste an English review of a hotel, restaurant, flight, or trip. "
         "Include what the reviewer liked or disliked.",
+        "Analyze shows the review’s overall tone, what the reviewer liked or disliked about "
+        "price, service, rooms, and food, and which topics they mentioned.",
         REVIEW_EXAMPLE,
         analyze_review,
     ),
@@ -24,6 +26,8 @@ MODES = {
         "Travel request text",
         "Write what you want help with in English, such as finding a flight or getting restaurant "
         "recommendations. Add places, dates, or a budget if you have them.",
+        "Analyze identifies what you’re asking for and highlights details like destinations, "
+        "dates, and budget. The app only analyzes your text.",
         REQUEST_EXAMPLE,
         analyze_request,
     ),
@@ -90,7 +94,7 @@ def main():
     st.title("MyTravelHelper")
     st.write("Read the main points of a travel review or identify the goal and details of a travel request.")
     mode = st.radio("Analysis mode", MODES.keys(), horizontal=True)
-    label, guidance, example, analyze = MODES[mode]
+    label, guidance, action_hint, example, analyze = MODES[mode]
     st.write(guidance)
     input_key = f"input_{mode}"
     if st.button("Load an example"):
@@ -98,6 +102,7 @@ def main():
 
     with st.form(f"form_{mode}"):
         text = st.text_area(label, height=165, max_chars=MAX_CHARACTERS, key=input_key)
+        st.caption(action_hint)
         submitted = st.form_submit_button("Analyze", type="primary")
 
     if submitted:
